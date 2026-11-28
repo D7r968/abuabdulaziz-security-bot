@@ -260,7 +260,7 @@ if (process.env.PORT) {
         const url = new URL(req.url || '/', 'http://localhost');
         const path = url.pathname.replace(/\/+$/, '') || '/';
 
-        if (path === '/') {
+        if (path === '/' || path === '/health') {
           return jsonResponse(res, 200, {
             status: 'ok',
             bot: client.user?.tag || 'starting',
